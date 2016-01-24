@@ -1,11 +1,12 @@
-Come up with some kind of unique tag prefix, maybe something like `#+` that can live inside of comments (if `#` isn't already a comment in that language).
+* Requirement documents are written in plain markdown (or some subset of it), without special annotation.
+* Each line (unwrapped line of source) is automatically a requirement.
+* Links (inner-document and cross-document) are achieved using Anchor Links. Only Anchored sections can be referred to (trace to section, not to explicit line/requirement)
 
-Come up with some kind of tag syntax/grammar, like:
-* `#+path/to/file.py:get_function()` for a function
-* `#+path/to/another.cpp:Classname` for a class
-* `#+path/from/some/file.c:MyFooType_t` for a typedef
-* `#+<subrepo>/to/newfile.py:1234` for a reference to another repo and line number
-
-Once a list of all tags in a commit is prepared, use some kind of parser/lexer to gain context info for the files tagged if context awareness is necessary. Maybe borrow from Pygment's system?
-
-Provide a tool that checks whether all references are valid. This can then be extended to catch if references have just been broken, then maybe auto-fix them for things like renames, file movements?
+* Requirement metadata is generated using the following info:
+    * Unique project name (from some top-level config file)
+    * The plain-text contents of the line (not counting special contents, like bold/italic markup, link paths - but still counting link text?)
+* Requirement metadata is stored in a separate file, such as `example.md.xtag`.
+* Requirement metadata is updated/created/checked by a script.
+* OPTIONAL: Some kind of public/private signing for the 'review' stage as a signature?
+* Sub-items of a heading are implicitly linked to their direct parent. (i.e. a bullet point list under an H3 section will require re-review if the H3 title is changed, a sub bullet will be automatically linked to a parent bullet)
+* Code may reference requirements at the File/Class/Function level, using some kind of TBD syntax, maybe something like `#!xtag/software-requirements.md/#Performance`
